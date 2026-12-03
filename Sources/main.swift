@@ -1,7 +1,7 @@
 import Cocoa
 
 UserDefaults.standard.register(defaults: [
-  "sounds": true, "ignoreSecrets": true, "ignoreTransient": true, "showDuringSharing": true,
+  "sounds": false, "ignoreSecrets": true, "ignoreTransient": true, "showDuringSharing": true,
 ])
 if CommandLine.arguments.contains("--mcp") {
   let args = CommandLine.arguments

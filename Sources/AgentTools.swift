@@ -166,7 +166,7 @@ enum MCP {
           "result": [
             "protocolVersion": supported.contains(version) ? version : supported[0],
             "capabilities": ["tools": [:]] as JSONObject,
-            "serverInfo": ["name": "clipboard-shelf", "version": "0.1.1"],
+            "serverInfo": ["name": "clipboard-shelf", "version": "0.1.2"],
           ] as JSONObject
         ])
         continue

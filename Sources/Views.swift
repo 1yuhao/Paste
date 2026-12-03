@@ -497,7 +497,7 @@ struct SettingsView: View {
   @AppStorage("days") var days = 30
   @AppStorage("plain") var plain = false
   @AppStorage("copyOnly") var copyOnly = false
-  @AppStorage("sounds") var sounds = true
+  @AppStorage("sounds") var sounds = false
   @State var confirmShortcutReset = false
   @State private var storageBytes: Int64 = 0
   @State private var loginEnabled = SMAppService.mainApp.status == .enabled
