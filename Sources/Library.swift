@@ -192,7 +192,7 @@ final class Library: ObservableObject {
     guard flock(fd, LOCK_EX | LOCK_NB) == 0 else {
       close(fd)
       throw NSError(
-        domain: "Shelf", code: 1, userInfo: [NSLocalizedDescriptionKey: "历史记录已由另一个拾贴进程打开。"])
+        domain: "Shelf", code: 1, userInfo: [NSLocalizedDescriptionKey: "历史记录已由另一个 Paste 进程打开。"])
     }
     lockFD = fd
     let index = root.appendingPathComponent("index.json")
@@ -353,7 +353,7 @@ final class Library: ObservableObject {
       guard replacePayload(item, data: [formats]) else { return nil }
       return archive.entries.first { $0.id == item.id }
     }
-    return add([formats], appID: Bundle.main.bundleIdentifier ?? "local.yuhao.ClipboardShelf", name: "拾贴", board: board, reuseCopiedContent: false)
+    return add([formats], appID: Bundle.main.bundleIdentifier ?? "local.yuhao.ClipboardShelf", name: "Paste", board: board, reuseCopiedContent: false)
   }
   func saveLink(_ input: String, replacing item: Clip) -> Bool {
     let address = input.trimmingCharacters(in: .whitespacesAndNewlines)

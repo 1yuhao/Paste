@@ -8,7 +8,7 @@ extension Shelf {
     let window = ShelfPanel(
       contentRect: NSRect(x: 0, y: 0, width: 544, height: 684),
       styleMask: [.borderless], backing: .buffered, defer: false)
-    window.title = "欢迎使用拾贴"
+    window.title = "欢迎使用 Paste"
     window.hidesOnDeactivate = false
     window.isMovableByWindowBackground = true
     window.isOpaque = false
@@ -46,7 +46,7 @@ private struct WelcomeView: View {
       Color(nsColor: .textBackgroundColor)
       VStack(spacing: 0) {
         if page == .welcome {
-          Image(nsImage: NSImage(named: "拾贴") ?? NSApp.applicationIconImage)
+          Image(nsImage: NSImage(named: "Paste") ?? NSApp.applicationIconImage)
             .resizable().interpolation(.high).frame(width: 156, height: 156)
             .accessibilityHidden(true)
         } else {
@@ -60,7 +60,7 @@ private struct WelcomeView: View {
           .multilineTextAlignment(.center)
           .frame(maxWidth: 360).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
         if page == .login {
-          Toggle("登录时打开拾贴", isOn: Binding(get: { loginEnabled }, set: changeLogin))
+          Toggle("登录时打开 Paste", isOn: Binding(get: { loginEnabled }, set: changeLogin))
             .toggleStyle(.switch).fixedSize().padding(.top, 16)
           if !loginError.isEmpty {
             Text(loginError).foregroundStyle(.secondary).font(.caption).frame(maxWidth: 340)
@@ -84,20 +84,20 @@ private struct WelcomeView: View {
   private var title: String {
     switch page {
     case .welcome: return "一种更好的复制和粘贴方式"
-    case .login: return "登录时打开拾贴"
+    case .login: return "登录时打开 Paste"
     case .access: return "直接粘贴到其他应用"
     case .ready: return "打开你的剪贴板"
     }
   }
   private var detail: String {
     switch page {
-    case .welcome: return "拾贴会把你复制过的内容保存在这台 Mac 上，方便你随时找回文字、图片、链接和文件。"
-    case .login: return "拾贴运行时会自动保存新复制的内容。你可以让它在每次登录 Mac 时打开。"
+    case .welcome: return "Paste 会把你复制过的内容保存在这台 Mac 上，方便你随时找回文字、图片、链接和文件。"
+    case .login: return "Paste 运行时会自动保存新复制的内容。你可以让它在每次登录 Mac 时打开。"
     case .access:
       return trusted ? "已获得辅助功能权限。选中一项并按回车，即可粘贴到刚才的光标位置。" :
-        "允许拾贴使用辅助功能后，选中一项并按回车，就能把它粘贴到刚才的光标位置。"
+        "允许 Paste 使用辅助功能后，选中一项并按回车，就能把它粘贴到刚才的光标位置。"
     case .ready:
-      let opener = Shortcut.load(1).map { "按 " + $0.label } ?? "点击菜单栏的拾贴图标"
+      let opener = Shortcut.load(1).map { "按 " + $0.label } ?? "点击菜单栏的 Paste 图标"
       return "在其他应用中复制内容，" + opener + " 打开历史。用左右方向键选择，按空格预览，按回车粘贴。"
     }
   }
@@ -113,7 +113,7 @@ private struct WelcomeView: View {
     do {
       if enabled { try SMAppService.mainApp.register() }
       else { try SMAppService.mainApp.unregister() }
-      loginError = SMAppService.mainApp.status == .requiresApproval ? "请在系统设置的登录项中允许拾贴。" : ""
+      loginError = SMAppService.mainApp.status == .requiresApproval ? "请在系统设置的登录项中允许 Paste。" : ""
     } catch { loginError = error.localizedDescription }
     loginEnabled = SMAppService.mainApp.status == .enabled
   }

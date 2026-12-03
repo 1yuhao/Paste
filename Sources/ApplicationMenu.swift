@@ -25,12 +25,12 @@ extension Shelf {
     return menu
   }
   func applicationMenu(includeShow: Bool = false) -> NSMenu {
-    let menu = NSMenu(title: "拾贴")
+    let menu = NSMenu(title: "Paste")
     if includeShow {
       menu.addItem(command("显示剪贴板", #selector(openShelf)))
       menu.addItem(.separator())
     }
-    menu.addItem(command("关于拾贴", #selector(openAbout)))
+    menu.addItem(command("关于 Paste", #selector(openAbout)))
     menu.addItem(.separator())
     menu.addItem(command("新文本项", #selector(newTextItem), key: "n"))
     menu.addItem(command("设置…", #selector(openSettings), key: ","))
@@ -40,15 +40,15 @@ extension Shelf {
     help.addItem(command("帮助中心", #selector(openHelpCenter)))
     menu.addItem(submenu("帮助", help))
     menu.addItem(.separator())
-    menu.addItem(submenu("暂停拾贴", pauseMenu()))
+    menu.addItem(submenu("暂停 Paste", pauseMenu()))
     menu.addItem(.separator())
-    menu.addItem(command("退出拾贴", #selector(quit), key: "q"))
+    menu.addItem(command("退出 Paste", #selector(quit), key: "q"))
     return menu
   }
   func updatePausePresentation(deadline: Date?) {
     status?.button?.appearsDisabled = deadline != nil
-    status?.button?.toolTip = deadline == nil ? "拾贴" : "拾贴已暂停"
-    if let menu = NSApp.mainMenu?.items.first?.submenu?.item(withTitle: "暂停拾贴")?.submenu {
+    status?.button?.toolTip = deadline == nil ? "Paste" : "Paste 已暂停"
+    if let menu = NSApp.mainMenu?.items.first?.submenu?.item(withTitle: "暂停 Paste")?.submenu {
       menu.items.first?.title = deadline == nil ? "暂停" : "恢复"
     }
   }
@@ -58,8 +58,8 @@ extension Shelf {
   @objc private func openAbout() {
     if panel.isPresented { hide() }
     NSApp.activate(ignoringOtherApps: true)
-    var options: [NSApplication.AboutPanelOptionKey: Any] = [.applicationName: "拾贴"]
-    if let icon = NSImage(named: "拾贴") { options[.applicationIcon] = icon }
+    var options: [NSApplication.AboutPanelOptionKey: Any] = [.applicationName: "Paste"]
+    if let icon = NSImage(named: "Paste") { options[.applicationIcon] = icon }
     NSApp.orderFrontStandardAboutPanel(options: options)
   }
   @objc private func newTextItem() {

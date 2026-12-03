@@ -166,7 +166,7 @@ enum MCP {
           "result": [
             "protocolVersion": supported.contains(version) ? version : supported[0],
             "capabilities": ["tools": [:]] as JSONObject,
-            "serverInfo": ["name": "clipboard-shelf", "version": "0.1.0"],
+            "serverInfo": ["name": "clipboard-shelf", "version": "0.1.1"],
           ] as JSONObject
         ])
         continue
@@ -187,7 +187,7 @@ enum MCP {
           continue
         }
         do {
-          guard let credential else { throw AgentError("请使用拾贴设置中生成的连接配置") }
+          guard let credential else { throw AgentError("请使用 Paste 设置中生成的连接配置") }
           let result = try AgentTransport.call(
             keyFile: credential, name: name, arguments: params["arguments"] as? JSONObject ?? [:])
           reply(["result": result])

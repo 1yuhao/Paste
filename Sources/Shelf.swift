@@ -344,7 +344,7 @@ final class Shelf: NSObject, ObservableObject, NSApplicationDelegate, NSWindowDe
     panel.delegate = self
     panel.installContent(NSHostingView(rootView: ShelfView(s: self, library: library)))
     status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    status.button?.image = NSImage(systemSymbolName: "clipboard", accessibilityDescription: "拾贴")
+    status.button?.image = NSImage(systemSymbolName: "clipboard", accessibilityDescription: "Paste")
     status.button?.action = #selector(statusClick)
     status.button?.target = self
     status.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -535,7 +535,7 @@ final class Shelf: NSObject, ObservableObject, NSApplicationDelegate, NSWindowDe
         UserDefaults.standard.set(true, forKey: "accessExplained")
         let a = NSAlert()
         a.messageText = "内容已拷贝"
-        a.informativeText = "回到原应用按 ⌘V 即可粘贴。要在原光标处直接粘贴，请为拾贴开启辅助功能权限。"
+        a.informativeText = "回到原应用按 ⌘V 即可粘贴。要在原光标处直接粘贴，请为 Paste 开启辅助功能权限。"
         a.addButton(withTitle: "知道了")
         a.addButton(withTitle: "打开系统设置")
         if a.runModal() == .alertSecondButtonReturn { openAccess() }
@@ -938,7 +938,7 @@ final class Shelf: NSObject, ObservableObject, NSApplicationDelegate, NSWindowDe
       w.titlebarAppearsTransparent = true
       w.titlebarSeparatorStyle = .none
       w.titleVisibility = .hidden
-      w.title = "拾贴设置"
+      w.title = "Paste 设置"
       w.toolbar = NSToolbar(identifier: "settings")
       w.toolbarStyle = .unified
       w.isReleasedWhenClosed = false
@@ -976,7 +976,7 @@ final class Shelf: NSObject, ObservableObject, NSApplicationDelegate, NSWindowDe
 
   func startStack() {
     guard AXIsProcessTrusted() else {
-      library.message = "Stack 需要辅助功能权限。请在设置中允许拾贴直接粘贴。"
+      library.message = "Stack 需要辅助功能权限。请在设置中允许 Paste 直接粘贴。"
       settings()
       return
     }

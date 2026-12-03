@@ -92,7 +92,7 @@ enum AgentTransport {
     defer { close(fd) }
     configure(fd)
     let result = try address(url) { connect(fd, $0, $1) }
-    guard result == 0 else { throw AgentError("请启动拾贴并在设置中启用 MCP") }
+    guard result == 0 else { throw AgentError("请启动 Paste 并在设置中启用 MCP") }
     try send(
       ["id": key.id.uuidString, "secret": key.secret, "tool": name, "arguments": arguments], fd)
     let response = try receive(fd)

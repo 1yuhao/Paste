@@ -15,7 +15,7 @@ struct PrivacySettings: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
       VStack(spacing: 0) {
-        option("在屏幕共享期间显示", detail: "允许在共享屏幕时向其他人显示拾贴。", value: $showDuringSharing)
+        option("在屏幕共享期间显示", detail: "允许在共享屏幕时向其他人显示 Paste。", value: $showDuringSharing)
           .onChange(of: showDuringSharing) { _, on in shelf.panel.sharingType = on ? .readOnly : .none }
         rule
         option("生成链接预览", detail: "可能会影响一次性和分析敏感链接。", value: $linkPreviews)

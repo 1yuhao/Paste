@@ -112,9 +112,9 @@ extension SettingsView {
   var shortcuts: some View {
     VStack(alignment: .trailing, spacing: 20) {
       group {
-        recorder(1, "启动拾贴")
+        recorder(1, "启动 Paste")
         Divider().frame(height: 0.5)
-        recorder(2, "启动拾贴 Stack")
+        recorder(2, "启动 Paste Stack")
       }
       group {
         recorder(3, "显示下一个 Pinboard")
