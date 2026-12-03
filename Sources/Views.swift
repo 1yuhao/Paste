@@ -385,8 +385,7 @@ struct Tile: View {
   }
   func elapsed(at now: Date) -> String {
     let t = max(0, Int(now.timeIntervalSince(item.time)))
-    if t < 10 { return "刚刚" }
-    if t < 60 { return "\(t)秒钟前" }
+    if t < 60 { return "刚刚" }
     if t < 3600 { return "\(t/60)分钟前" }
     if t < 86400 { return "\(t/3600)小时前" }
     return "\(t/86400)天前"
@@ -407,7 +406,7 @@ struct Tile: View {
     }.anchorPreference(key: CardTitleBounds.self, value: .bounds) { $0 }
   }
   private var age: some View {
-    TimelineView(.periodic(from: item.time, by: 1)) { timeline in
+    TimelineView(.periodic(from: item.time, by: 60)) { timeline in
       let value = elapsed(at: timeline.date)
       Text(compact ? value.replacingOccurrences(of: "前", with: "") : value)
     }
