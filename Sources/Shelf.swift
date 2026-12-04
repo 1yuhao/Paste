@@ -344,7 +344,7 @@ final class Shelf: NSObject, ObservableObject, NSApplicationDelegate, NSWindowDe
     panel.delegate = self
     panel.installContent(NSHostingView(rootView: ShelfView(s: self, library: library)))
     status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    status.button?.image = NSImage(systemSymbolName: "clipboard", accessibilityDescription: "Paste")
+    status.button?.image = NSImage(systemSymbolName: "doc.on.doc", accessibilityDescription: "Paste")
     status.button?.action = #selector(statusClick)
     status.button?.target = self
     status.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
